@@ -68,7 +68,6 @@ public class DataInitializer {
             null
             ));
 
-        System.out.println("Player data Inserted");
         };
     }
 }

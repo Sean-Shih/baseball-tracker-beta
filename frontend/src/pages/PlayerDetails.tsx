@@ -40,7 +40,7 @@ export default function PlayerDetails() { // { player }: PlayerDetailsProps
     }
 
     return (
-        <div className="min-h-screen bg-gray-100 px-6 py-8">
+        <div className="min-h-full px-6 py-4">
             <Link
                 to={"/"}
                 className="inline-block mb-6 text-blue-600 hover:text-blue-800 font-medium"

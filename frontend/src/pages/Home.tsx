@@ -112,10 +112,10 @@ function Home() {
   };
 
   return (
-    <div className="bg-gray-100">
+    <div className="min-h-full">
       
 
-      <div className="text-center p-10 pt-6">
+      {/* <div className="text-center p-10 pt-6">
         <h1 className="font-bold text-4xl mb-4">
           MLB Player Tracker
         </h1>
@@ -123,7 +123,7 @@ function Home() {
         <h2 className="text-2xl">
           Track your favourite players
         </h2>
-      </div>
+      </div> */}
 
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
