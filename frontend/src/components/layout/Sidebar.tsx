@@ -12,10 +12,16 @@ const navigationItems =[
         icon: "⚾"
     },
     {
+        label: "Add Player",
+        path: "/players/new",
+        icon: "+"
+    },
+    {
         label: "Favourites",
         path: "/favourites",
         icon: "★"
     },
+
 ];
 
 export default function Sidebar() {

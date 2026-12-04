@@ -33,46 +33,19 @@ export default function OffensiveStatsChart({
     })).sort(
         (a, b) => b.value - a.value);
 
-    if (chartData.length === 0) {
-        return(
-            <section className="rounded-xl bg-white p-4 shadow-sm mx-6">
-
-                <h2 className="mb-4 text-xl font-semibold">
-                    Offensive Stats Comparison
-                </h2>
-
-                <select
-                    aria-label="Select offensive statistic"
-                    value={selectedStat}
-                    onChange={(event) => setSelectedStat(event.target.value as OffensiveStat)}
-                >
-                    {statOptions.map((option) => (
-                        <option key={option.value} value={option.value}>
-                            {option.label}
-                        </option>
-                    ))}
-                </select>
-
-                
-                <p className="mb-2 text-sm text-gray-500">
-                    No {selectedLabel} data available
-                </p>
-            </section>
-        );
-    }
-
     return (
-        <section className="rounded-xl bg-white p-4 shadow-sm">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-xl font-semibold">
-                    Offensive Statistics Comparison
-                </h2>
+        <section className="analytics-chart">
+            <div className="analytics-chart-header">
+                <div>
+                    <h2>Offensive Statistics Comparison</h2>
+                    <p>Compare offensive performance</p>
+                </div>
 
                 <select
                     aria-label="Select offensive statistic"
                     value={selectedStat}
                     onChange={(event) => setSelectedStat(event.target.value as OffensiveStat)}
-                    className="rounded-lg border border-gray-300 p-2"
+                    className="analytics-select"
                 > 
                     {statOptions.map((option) => (
                         <option key={option.value} value={option.value}>
@@ -82,36 +55,64 @@ export default function OffensiveStatsChart({
                 </select>
             </div>
 
-            <p className="mb-2 text-sm text-gray-500">
-                Comparing {selectedLabel}
-            </p>
+            {chartData.length === 0 ? (
+                <p className="analytics-empty">No {selectedLabel} data available</p>
+            ) : (
+                <>
+                    <p className="analytics-chart-subtitle">Showing {selectedLabel}</p>
 
-            <div className="h-80 w-full">
-                <ResponsiveContainer
-                    width="100%"
-                    height="100%"
-                >
-                    <BarChart data={chartData}>
-                        <CartesianGrid strokeDasharray="3 3"/>
+                    <div className="analytics-chart-container">
+                        <ResponsiveContainer width="100%" height="100%">
+                            <BarChart
+                                data={chartData}
+                                margin={{ top: 10, right: 15, left: 0, bottom: 55 }}
+                            >
+                                <CartesianGrid
+                                    stroke="var(--color-border)"
+                                    strokeDasharray="3 3"
+                                    vertical={false}
+                                />
 
-                        <XAxis 
-                            dataKey="name"
-                            interval={0}
-                            angle={-20}
-                            textAnchor="end"
-                            height={80}
-                        />
+                                <XAxis 
+                                    dataKey="name"
+                                    interval={0}
+                                    angle={-25}
+                                    textAnchor="end"
+                                    height={70}
+                                    tick={{ fill: "var(--color-text-secondary)", fontSize: 12 }}
+                                    axisLine={{ stroke: "var(--color-border)" }}
+                                    tickLine={false}
+                                />
 
-                        <YAxis domain={[0, "auto"]} />
+                                <YAxis 
+                                    domain={[0, "auto"]}
+                                    tick={{ fill: "var(--color-text-secondary)", fontSize: 12 }}
+                                    axisLine={{ stroke: "var(--color-border)" }}
+                                    tickLine={false}
+                                />
 
-                        <Tooltip 
-                            formatter={(value) => Number(value).toFixed(3)}
-                        />
+                                <Tooltip 
+                                    formatter={(value) => Number(value).toFixed(3)}
+                                    contentStyle={{
+                                        background: "var(--color-card)",
+                                        border: "1px solid var(--color-border)",
+                                        borderRadius: "8px",
+                                        color: "var(--color-text-primary)"
+                                    }}
+                                />
 
-                        <Bar dataKey="value" name={selectedStat.toUpperCase()}/>
-                    </BarChart>
-                </ResponsiveContainer>
-            </div>
+                                <Bar 
+                                    dataKey="value"
+                                    name={selectedStat.toUpperCase()}
+                                    fill="#3b82f6"
+                                    radius={[5, 5, 0, 0]}
+                                />
+                            </BarChart>
+                        </ResponsiveContainer>
+                    </div>
+                </>
+            )}
+
         </section>
     );
 }

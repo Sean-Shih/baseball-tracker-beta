@@ -72,7 +72,7 @@ describe("EraChart - Rendering", () => {
 
         expect(
             screen.getByRole("heading", {
-                name: "Pitcher ERA Comparison",
+                name: "Pitcher Statistics",
             })
         ).toBeInTheDocument();
 
@@ -140,7 +140,7 @@ describe("EraChart - Empty State", () => {
         render(<EraChart players={[]} />);
 
         expect(
-            screen.getByText("No ERA data available")
+            screen.getByText("No ERA data available.")
         ).toBeInTheDocument();
 
         expect(screen.queryByTestId("bar-chart")).not.toBeInTheDocument();
@@ -165,7 +165,7 @@ describe("EraChart - Empty State", () => {
         render(<EraChart players={players} />);
 
         expect(
-            screen.getByText("No ERA data available")
+            screen.getByText("No ERA data available.")
         ).toBeInTheDocument();
 
         expect(screen.queryByTestId("bar-chart")).not.toBeInTheDocument();
@@ -193,7 +193,7 @@ describe("EraChart - Empty State", () => {
         render(<EraChart players={players} />);
 
         expect(
-            screen.getByText("No ERA data available")
+            screen.getByText("No ERA data available.")
         ).toBeInTheDocument();
 
         expect(screen.queryByTestId("bar-chart")).not.toBeInTheDocument();

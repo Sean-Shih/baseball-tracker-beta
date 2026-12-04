@@ -60,7 +60,7 @@ describe("OffensiveStatsChart - Rendering", () => {
 
         expect(screen.getByRole("heading", { name: "Offensive Statistics Comparison" })).toBeInTheDocument();
 
-        expect(screen.getByText("Comparing Batting Average (AVG)")).toBeInTheDocument();
+        expect(screen.getByText("Showing Batting Average (AVG)")).toBeInTheDocument();
 
         expect(screen.getByTestId("bar-chart")).toBeInTheDocument();
     });
@@ -170,7 +170,7 @@ describe("OffensiveStatsChart - Statistic Selection", () => {
         });
 
         expect(
-            screen.getByText("Comparing On-Base Percentage (OBP)")
+            screen.getByText("Showing On-Base Percentage (OBP)")
         ).toBeInTheDocument();
 
         const chartData = JSON.parse(
@@ -207,7 +207,7 @@ describe("OffensiveStatsChart - Statistic Selection", () => {
         );
 
         expect(
-            screen.getByText("Comparing On-base Plus Slugging (OPS)")
+            screen.getByText("Showing On-base Plus Slugging (OPS)")
         ).toBeInTheDocument();
 
         const chartData = JSON.parse(

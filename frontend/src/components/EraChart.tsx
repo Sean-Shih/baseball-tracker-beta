@@ -20,52 +20,73 @@ export default function EraChart({
         (a, b) => a.era - b.era
     );
 
-    if (chartData.length === 0) {
-        return (
-        <section className="rounded-xl bg-white p-4 shadow-sm">
-            <h2 className="mb-4 text-xl font-semibold">
-            Pitcher ERA Comparison
-            </h2>
-            <p className="text-gray-500">
-            No ERA data available
-            </p>
-        </section>
-        );
-    }
-
     return (
-        <section className="rounded-xl bg-white p-4 shadow-sm">
-        <h2 className="mb-4 text-xl font-semibold">
-            Pitcher ERA Comparison
-        </h2>
+        <section className="analytics-chart">
+                <div className="analytics-chart-header">
+                    <div>
+                        <h2>Pitcher Statistics</h2>
+                        <p>Compare pitching statistics</p>
+                    </div>
+                </div>
+            
+            {chartData.length === 0 ? (
+                <p className="analytics-empty">No ERA data available.</p>
+            ) : (
+                <>
+                    <p className="analytics-chart-subtitle">Lower ERA indicates fewer earned runs allowed per nine innings.</p>
 
-        <p className="mb-2 text-sm text-gray-500">
-            Lower ERA indicates fewer earned runs allowed per nine innings.
-        </p>
+                    <div className="analytics-chart-container">
+                        <ResponsiveContainer width="100%" height="100%">
+                            <BarChart 
+                                data={chartData}
+                                margin={{ top: 10, right: 15, left: 0, bottom: 55 }}
+                            >
+                                <CartesianGrid 
+                                    stroke="var(--color-border)"
+                                    strokeDasharray="3 3"
+                                    vertical={false}
+                                />
 
-        <div className="h-80 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" />
+                                <XAxis
+                                    dataKey="name"
+                                    interval={0}
+                                    angle={-25}
+                                    textAnchor="end"
+                                    height={70}
+                                    tick={{ fill: "var(--color-text-secondary)", fontSize: 12 }}
+                                    axisLine={{ stroke: "var(--color-border)" }}
+                                    tickLine={false}
+                                />
 
-                <XAxis
-                dataKey="name"
-                interval={0}
-                angle={-20}
-                textAnchor="end"
-                height={80}
-                />
+                                <YAxis 
+                                    domain={[0, "auto"]}
+                                    tick={{ fill: "var(--color-text-secondary)", fontSize: 12 }}
+                                    axisLine={{ stroke: "var(--color-border)" }}
+                                    tickLine={false}
+                                />
 
-                <YAxis domain={[0, "auto"]} />
+                                <Tooltip 
+                                    formatter={(value) => Number(value).toFixed(2)}
+                                    contentStyle={{
+                                        background: "var(--color-card)",
+                                        border: "1px solid var(--color-border)",
+                                        borderRadius: "8px",
+                                        color: "var(--color-text-primary)"
+                                    }}
+                                />
 
-                <Tooltip
-                formatter={(value) => Number(value).toFixed(2)}
-                />
+                                <Bar 
+                                    dataKey="era"
+                                    name="ERA"
+                                    fill="#10b981"
+                                    radius={[5, 5, 0, 0]}
+                                />
+                            </BarChart>
+                        </ResponsiveContainer>
 
-                <Bar dataKey="era" name="ERA" />
-            </BarChart>
-            </ResponsiveContainer>
-        </div>
+                    </div>
+                </>
+            )}
         </section>
     );
 }

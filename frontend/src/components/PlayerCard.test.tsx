@@ -65,13 +65,10 @@ describe("PlayerCard", () => {
     it("renders the placeholder image", () => {
         renderPlayerCard();
 
-        const image = screen.getByAltText("Player Name (placeholder)");
+        const image = screen.getByAltText(`${testPlayer.name} (placeholder)`);
 
         expect(image).toBeInTheDocument();
-        expect(image).toHaveAttribute(
-        "src",
-        "src/assets/player_placeholder.jpg"
-        );
+        expect(image.getAttribute("src")).toContain("player_placeholder.jpg")
     });
 
     it("displays ERA for pitchers", () => {
@@ -129,7 +126,7 @@ describe("PlayerCard", () => {
         renderPlayerCard();
         
         fireEvent.click(screen.getByRole("button", {
-            name: "Player options",
+            name: /Player options/,
         }));
 
         expect(screen.getByRole("menu")).toBeInTheDocument();
@@ -139,7 +136,7 @@ describe("PlayerCard", () => {
         renderPlayerCard();
 
         const optionsButton = screen.getByRole("button", {
-            name: "Player options",
+            name: /Player options/,
         });
 
         fireEvent.click(optionsButton);
@@ -152,7 +149,7 @@ describe("PlayerCard", () => {
         renderPlayerCard();
 
         fireEvent.click(screen.getByRole("button", {
-        name: "Player options",
+        name: /Player options/,
         }));
 
         fireEvent.keyDown(document, { key: "Escape" });
@@ -164,7 +161,7 @@ describe("PlayerCard", () => {
         renderPlayerCard();
 
         fireEvent.click(screen.getByRole("button", {
-        name: "Player options",
+        name: /Player options/,
         }));
 
         fireEvent.mouseDown(document.body);
@@ -176,7 +173,7 @@ describe("PlayerCard", () => {
         const { onEdit } = renderPlayerCard();
 
         fireEvent.click(screen.getByRole("button", {
-        name: "Player options",
+        name: /Player options/,
         }));
 
         fireEvent.click(screen.getByRole("menuitem", {
@@ -191,7 +188,7 @@ describe("PlayerCard", () => {
         renderPlayerCard();
 
         fireEvent.click(screen.getByRole("button", {
-        name: "Player options",
+        name: /Player options/,
         }));
 
         fireEvent.click(screen.getByRole("menuitem", {
@@ -205,7 +202,7 @@ describe("PlayerCard", () => {
         const { onDelete } = renderPlayerCard();
 
         fireEvent.click(screen.getByRole("button", {
-        name: "Player options",
+        name: /Player options/,
         }));
 
         fireEvent.click(screen.getByRole("menuitem", {
@@ -220,7 +217,7 @@ describe("PlayerCard", () => {
         renderPlayerCard();
 
         fireEvent.click(screen.getByRole("button", {
-        name: "Player options",
+        name: /Player options/,
         }));
 
         fireEvent.click(screen.getByRole("menuitem", {

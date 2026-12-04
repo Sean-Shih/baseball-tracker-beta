@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import SearchBar from "../components/SearchBar";
 import PlayerGrid from "../components/PlayerGrid";
 import type { Player } from "../types/player";
-import AddPlayerForm from "../components/AddPlayerForm";
 import EditPlayerForm from "../components/EditPlayerForm";
 import PlayerTable from "../components/PlayerTable";
 import PlayerFilters from "../components/PlayerFilters";
@@ -11,6 +10,7 @@ import { deletePlayer, getPlayers } from "../services/playerService";
 import OffensiveStatsChart from "../components/OffensiveStatsChart";
 import EraChart from "../components/EraChart";
 import AnalyticsSummary from "../components/AnalyticsSummary";
+import DashboardOverview from "../components/DashboardOverview";
 
 function Home() {
 
@@ -54,9 +54,9 @@ function Home() {
       })
   };
 
-  const handlePlayerAdded = () => {
-    fetchPlayers();
-  };
+  // const handlePlayerAdded = () => {
+  //   fetchPlayers();
+  // };
 
   useEffect(() => {
     fetchPlayers();
@@ -112,21 +112,10 @@ function Home() {
   };
 
   return (
-    <div className="min-h-full">
-      
-
-      {/* <div className="text-center p-10 pt-6">
-        <h1 className="font-bold text-4xl mb-4">
-          MLB Player Tracker
-        </h1>
-
-        <h2 className="text-2xl">
-          Track your favourite players
-        </h2>
-      </div> */}
-
+    <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8"> 
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <DashboardOverview players={players} />
         <SearchBar searchTerm={searchTerm} onSearch={setSearchTerm} />
         
         {editingPlayer && (
@@ -151,20 +140,29 @@ function Home() {
 
         
         {!isLoading && !fetchError && (
-          <div className="mx-auto mb-6 flex max-w-7xl flex-wrap items-end gap-4 px-6">
-            <div className="inline-flex rounded-lg bg-gray-200 p-1">
-              {(["cards", "table"] as const).map((mode) => (
-                <button
-                  key={mode}
-                  type="button"
-                  onClick={() => setViewMode(mode)}
-                  className={`rounded-md px-4 py-1.5 text-sm font-medium transition ${
-                    viewMode === mode ? "bg-white text-gray-900 shadow-sm" : "text-gray-600 hover:text-gray-900"
-                  }`}
-                >
-                  {mode === "cards" ? "Card View" : "Table View"}
-                </button>
-              ))}
+          <div className="player-toolbar">
+            <div className="view-toggle" role="group" aria-label="Player display mode">
+              <button
+                type="button"
+                aria-label="Card View"
+                onClick={() => setViewMode("cards")}
+                className={`view-toggle-button ${viewMode === "cards" ? "active" : ""}`}
+                aria-pressed={viewMode === "cards"}
+              >
+                <span aria-hidden="true">▦</span>
+                Cards
+              </button>
+
+              <button
+                type="button"
+                aria-label="Table View"
+                onClick={() => setViewMode("table")}
+                className={`view-toggle-button ${viewMode === "table" ? "active" : ""}`}
+                aria-pressed={viewMode === "table"}
+              >
+                <span aria-hidden="true">☷</span>
+                Table
+              </button>
             </div>
             <PlayerFilters 
               teams={teams}
@@ -234,7 +232,7 @@ function Home() {
               />
             )}
 
-            <div className="my-8 grid grid-cols-1 gap-6 xl:grid-cols-2">
+            <div className="dashboard-analytics-grid">
               <OffensiveStatsChart players={players} />
               <EraChart players={players} />
             </div>
@@ -242,7 +240,6 @@ function Home() {
             <AnalyticsSummary players={players} />
           </div>
         )}
-      <AddPlayerForm onPlayerAdded={handlePlayerAdded}/>
     </div>
   );
 }

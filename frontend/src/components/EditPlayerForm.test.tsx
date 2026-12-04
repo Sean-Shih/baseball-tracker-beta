@@ -62,11 +62,11 @@ describe("EditPlayerForm", () => {
 
         expect(screen.getByLabelText("Name")).toBeInTheDocument();
         expect(screen.getByLabelText("Team")).toBeInTheDocument();
-        expect(screen.getByLabelText("Add Position")).toBeInTheDocument();
+        expect(screen.getByLabelText("Position")).toBeInTheDocument();
         expect(screen.getByLabelText("Batting Average")).toBeInTheDocument();
         expect(screen.getByLabelText("On-Base Percentage")).toBeInTheDocument();
         expect(screen.getByLabelText("Slugging Percentage")).toBeInTheDocument();
-        expect(screen.getByLabelText("ERA")).toBeInTheDocument();
+        expect(screen.getByLabelText("Earned Run Average")).toBeInTheDocument();
     });
 
     it("renders all available player positions", () => {
@@ -90,11 +90,11 @@ describe("EditPlayerForm", () => {
 
         expect(screen.getByLabelText("Name")).toHaveValue("Aaron Judge");
         expect(screen.getByLabelText("Team")).toHaveValue("New York Yankees");
-        expect(screen.getByLabelText("Add Position")).toHaveValue("RF");
+        expect(screen.getByLabelText("Position")).toHaveValue("RF");
         expect(screen.getByLabelText("Batting Average")).toHaveValue(0.322);
         expect(screen.getByLabelText("On-Base Percentage")).toHaveValue(0.458);
         expect(screen.getByLabelText("Slugging Percentage")).toHaveValue(0.701);
-        expect(screen.getByLabelText("ERA")).toHaveValue(0);
+        expect(screen.getByLabelText("Earned Run Average")).toHaveValue(0);
     });
 
     it("handles null OPS without affecting the form fields", () => {
@@ -108,8 +108,8 @@ describe("EditPlayerForm", () => {
         renderEditForm(pitcher);
 
         expect(screen.getByLabelText("Name")).toHaveValue("Aaron Judge");
-        expect(screen.getByLabelText("Add Position")).toHaveValue("P");
-        expect(screen.getByLabelText("ERA")).toHaveValue(2.05);
+        expect(screen.getByLabelText("Position")).toHaveValue("P");
+        expect(screen.getByLabelText("Earned Run Average")).toHaveValue(2.05);
     });
 
     it("initializes empty fields when the player's statistics are null", () => {
@@ -126,7 +126,7 @@ describe("EditPlayerForm", () => {
         expect(screen.getByLabelText("Batting Average")).toHaveValue(null);
         expect(screen.getByLabelText("On-Base Percentage")).toHaveValue(null);
         expect(screen.getByLabelText("Slugging Percentage")).toHaveValue(null);
-        expect(screen.getByLabelText("ERA")).toHaveValue(null);
+        expect(screen.getByLabelText("Earned Run Average")).toHaveValue(null);
     });
 
     // 3. Input tests
@@ -141,7 +141,7 @@ describe("EditPlayerForm", () => {
             target: { value: "New York Yankees Updated" },
         });
 
-        fireEvent.change(screen.getByLabelText("Add Position"), {
+        fireEvent.change(screen.getByLabelText("Position"), {
             target: { value: "DH" },
         });
 
@@ -151,7 +151,7 @@ describe("EditPlayerForm", () => {
 
         expect(screen.getByLabelText("Name")).toHaveValue("Aaron Judge Updated");
         expect(screen.getByLabelText("Team")).toHaveValue("New York Yankees Updated");
-        expect(screen.getByLabelText("Add Position")).toHaveValue("DH");
+        expect(screen.getByLabelText("Position")).toHaveValue("DH");
         expect(screen.getByLabelText("Batting Average")).toHaveValue(0.35);
     });
 
@@ -349,7 +349,7 @@ describe("EditPlayerForm", () => {
         fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
 
         expect(
-            await screen.findByText("An unexpected error occured")
+            await screen.findByText("An unexpected error occurred.")
         ).toBeInTheDocument();
     });
 

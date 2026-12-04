@@ -135,6 +135,10 @@ vi.mock("../components/PlayerFilters", () => ({
   ),
 }));
 
+vi.mock("../components/AnalyticsSummary", () => ({
+  default: () => null,
+}));
+
 const testPlayers: Player[] = [
   {
     id: 1,
@@ -454,20 +458,16 @@ describe("Home", () => {
 
   // 6. Adding players
 
-  it("refreshes the player list after a player is added", async () => {
+  it("does not render the AddPlayerForm on the Home page", async () => {
     mockFetchSuccess();
 
     render(<Home />);
 
     await screen.findByText("Aaron Judge");
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Simulate Player Added" })
-    );
-
-    await waitFor(() => {
-      expect(fetch).toHaveBeenCalledTimes(2);
-    });
+    expect(
+      screen.queryByRole("button", { name: "Simulate Player Added" })
+    ).not.toBeInTheDocument();
   });
 
   // 7. Editing players
@@ -574,12 +574,17 @@ describe("Home", () => {
 
     render(<Home />);
 
-    await screen.findByText("Aaron Judge");
+    await screen.findByRole("button", {
+      name: "Delete Aaron Judge",
+    });
 
-    fireEvent.click(screen.getByRole("button", { name: "Delete Aaron Judge" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Delete Aaron Judge" })
+    );
 
     expect(
       await screen.findByRole("alert")
     ).toHaveTextContent("Failed to delete player. Please try again.");
-  });
+});
+
 });

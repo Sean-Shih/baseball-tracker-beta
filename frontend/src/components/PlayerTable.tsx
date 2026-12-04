@@ -88,177 +88,90 @@ export default function PlayerTable( { players, onEdit, onDelete, isDeleting }: 
         return sortDirection === "asc" ? comparison : -comparison;
     });
 
-    // sortedArray = players.sort();
+    const columns: {
+        key: SortKey;
+        label: string;
+        accessibleLabel: string;
+    }[] = [
+        { key: "name", label: "Player", accessibleLabel: "Player" },
+        { key: "team", label: "Team", accessibleLabel: "Team" },
+        { key: "position", label: "Position", accessibleLabel: "Position" },
+        { key: "battingAvg", label: "AVG", accessibleLabel: "Batting Average" },
+        { key: "obp", label: "OBP", accessibleLabel: "On-Base Percentage" },
+        { key: "slugging", label: "SLG", accessibleLabel: "Slugging" },
+        { key: "ops", label: "OPS", accessibleLabel: "OPS" },
+        { key: "era", label: "ERA", accessibleLabel: "ERA" },
+    ];
+
 
     return (
-        <div className="w-full overflow-x-auto rounded-xl border-gray-200 px-8 py-3">
-            <table className="w-full min-w-[1000px] text-left text-sm "> 
+        <div className="player-table-wrapper">
+            <table className="player-table"> 
                 {/* min-w-212.5 min */}
-                <thead className="bg-gray-100 text-gray-700">
+                <thead>
                     <tr>
-                        <th className="px-4 py-3">
-                            <button
-                                onClick={() => handleSort("name")}
-                                className="font-semibold hover:text-blue-700"
-                                aria-sort={
-                                    sortKey === "name" ? sortDirection === "asc" ? "ascending" : "descending" : "none"
-                                }
-                            >
-                                Player
-                                {sortKey === "name" ? sortDirection === "asc" ? "ꜛ" : "ꜜ" : " ↕"}
-                            </button>
-                        </th>
-                        <th className="px-4 py-3">
-                            <button
-                                onClick={() => handleSort("team")}
-                                className="font-semibold hover:text-blue-700"
-                                aria-sort={
-                                    sortKey === "team" ? sortDirection === "asc" ? "ascending" : "descending" : "none"
-                                }
-                            >
-                                Team
-                                {sortKey === "team" ? sortDirection === "asc" ? "ꜛ" : "ꜜ" : " ↕"}
-                            </button>
-                        </th>
-                        <th className="px-4 py-3">
-                            <button
-                                onClick={() => handleSort("position")}
-                                className="font-semibold hover:text-blue-700"
-                                aria-sort={
-                                    sortKey === "position" ? sortDirection === "asc" ? "ascending" : "descending" : "none"
-                                }
-                            >
-                                Position
-                                {sortKey === "position" ? sortDirection === "asc" ? "ꜛ" : "ꜜ" : " ↕"}
-                            </button>
-                        </th>
-                        <th className="px-4 py-3">
-                            <button
-                                onClick={() => handleSort("battingAvg")}
-                                className="font-semibold hover:text-blue-700"
-                                aria-sort={
-                                    sortKey === "battingAvg" ? sortDirection === "asc" ? "ascending" : "descending" : "none"
-                                }
-                            >
-                                Batting Average
-                                {sortKey === "battingAvg" ? sortDirection === "asc" ? "ꜛ" : "ꜜ" : " ↕"}
-                            </button>
-                        </th>
-                        <th className="px-4 py-3">
-                            <button
-                                onClick={() => handleSort("obp")}
-                                className="font-semibold hover:text-blue-700"
-                                aria-sort={
-                                    sortKey === "obp" ? sortDirection === "asc" ? "ascending" : "descending" : "none"
-                                }
-                            >
-                                On-Base Percentage
-                                {sortKey === "obp" ? sortDirection === "asc" ? "ꜛ" : "ꜜ" : " ↕"}
-                            </button>
-                        </th>
-                        <th className="px-4 py-3">
-                            <button
-                                onClick={() => handleSort("slugging")}
-                                className="font-semibold hover:text-blue-700"
-                                aria-sort={
-                                    sortKey === "slugging" ? sortDirection === "asc" ? "ascending" : "descending" : "none"
-                                }
-                            >
-                                Slugging
-                                {sortKey === "slugging" ? sortDirection === "asc" ? "ꜛ" : "ꜜ" : " ↕"}
-                            </button>
-                        </th>
-                        <th className="px-4 py-3">
-                            <button
-                                onClick={() => handleSort("ops")}
-                                className="font-semibold hover:text-blue-700"
-                                aria-sort={
-                                    sortKey === "ops" ? sortDirection === "asc" ? "ascending" : "descending" : "none"
-                                }
-                            >
-                                OPS
-                                <span aria-hidden="true">
-                                    {sortKey === "ops" ? sortDirection === "asc" ? "ꜛ" : "ꜜ" : " ↕"}
-                                </span>
-                            </button>
-                        </th>
-                        <th className="px-4 py-3">
-                            <button
-                                onClick={() => handleSort("era")}
-                                className="font-semibold hover:text-blue-700"
-                                aria-sort={
-                                    sortKey === "era" ? sortDirection === "asc" ? "ascending" : "descending" : "none"
-                                }
-                            >
-                                ERA
-                                <span aria-hidden="true">
-                                    {sortKey === "era" ? sortDirection === "asc" ? "ꜛ" : "ꜜ" : " ↕"}
-                                </span>
-                            </button>
-                        </th>
-                        <th className="px-7 py-3 text-left justify-left">Actions</th>
+                        {columns.map((column) => (
+                            <th key={column.key}>
+                                <button
+                                    type="button"
+                                    onClick={() => handleSort(column.key)}
+                                    aria-label={column.accessibleLabel}
+                                    aria-sort={
+                                        sortKey === column.key
+                                            ? sortDirection === "asc"
+                                                ? "ascending"
+                                                : "descending"
+                                            : "none"
+                                    }
+                                    className={`player-table-sort ${
+                                        sortKey === column.key ? "active" : ""
+                                    }`}
+                                >
+                                    {column.label}
+
+                                    <span aria-hidden="true">
+                                        {sortKey === column.key
+                                            ? sortDirection === "asc" ? "ꜛ" : "ꜜ"
+                                            : "↕"}
+                                    </span>
+                                </button>
+                            </th>
+                        ))}
+                        <th scope="col">Actions</th>
                     </tr>
                 </thead>
 
-                <tbody className="divide-y divide-gray-200">
+                <tbody>
                     {sortedPlayers.map((player) => (
-                        <tr
-                            key={player.id}
-                            className="hover:bg-gray-50"
-                        >
-                            <td className="px-4 py-3 font-medium">
-                                <Link
-                                    to={`/player/${player.id}`}
-                                    className="text-blue-700 hover:underline"
-                                >
+                        <tr key={player.id}>
+                            <td className="player-table-name">
+                                <Link to={`/player/${player.id}`}>
                                     {player.name}
                                 </Link>
                             </td>
 
-                            <td className="px-4 py-3">
-                                {player.team}
-                            </td>
+                            <td>{player.team}</td>
+                            <td>{player.position}</td>
+                            <td>{formatBattingStat(player.battingAvg)}</td>
+                            <td>{formatBattingStat(player.obp)}</td>
+                            <td>{formatBattingStat(player.slugging)}</td>
+                            <td>{formatOps(player.ops)}</td>
+                            <td>{formatEra(player.era)}</td>
 
-                            <td className="px-4 py-3">
-                                {player.position}
-                            </td>
-
-                            <td className="px-4 py-3">
-                                {/* {player.position === "P" ? "-" : player.battingAvg || "-"} */}
-                                {formatBattingStat(player.battingAvg)}
-                            </td>
-
-                            <td className="px-4 py-3">
-                                {/* {player.position === "P" ? "-" : player.era || "-"} */}
-                                {formatBattingStat(player.obp)}
-                            </td>
-
-                            <td className="px-4 py-3">
-                                {/* {player.position === "P" ? "-" : player.era || "-"} */}
-                                {formatBattingStat(player.slugging)}
-                            </td>
-
-                            <td className="px-4 py-3">
-                                {/* {player.position === "P" ? "-" : player.era || "-"} */}
-                                {formatOps(player.ops)}
-                            </td>
-
-                            <td className="px-4 py-3">
-                                {/* {player.position === "P" ? "-" : player.era || "-"} */}
-                                {formatEra(player.era)}
-                            </td>
-
-                            <td className="px-4 py-3">
-                                <div className="flex gap-2">
+                            <td>
+                                <div className="player-table-actions">
                                     <button
+                                        type="button"
                                         onClick={() => onEdit(player)}
-                                        className="block w-fit px-3 py-1 text-base font-medium text-gray-500 hover:text-gray-950"
-                                    >   
+                                        className="player-table-edit"
+                                    >
                                         Edit
                                     </button>
+
                                     <button
+                                        type="button"
                                         onClick={() => onDelete(player)}
-                                        className="block w-fit px-3 py-1 text-base font-medium text-red-500 hover:text-red-700"
+                                        className="player-table-delete"
                                         disabled={isDeleting}
                                     >
                                         Delete

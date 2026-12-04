@@ -45,34 +45,26 @@ export default function AnalyticsSummary({
 
     return (
 
-        <section className="my-8 mx-6 space-y-6">
-            <h2 className="text-2xl font-bold">
-                Roster Analytics
-            </h2>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <SummaryCard 
-                    label="Total Players"
-                    value={totalPlayers.toString()}
-                />
-
-                <SummaryCard 
-                    label="Pitchers"
-                    value={totalPitchers.toString()}
-                />
-
-                <SummaryCard 
-                    label="Position Players"
-                    value={totalPositionPlayers.toString()}
-                />
+        <section className="analytics-summary">
+            <div className="analytics-section-heading">
+                <h2>Roster Analytics</h2> 
+                <p>Detailed statistics and performance leaders</p>
             </div>
 
-            <div>
-                <h3 className="mb-3 text-xl font-semibold">
-                    Offensive Statistic Averages
-                </h3>
+            <div className="analytics-summary-group">
+                <h3>Roster Breakdown</h3>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="analytics-summary-grid three-columns">
+                    <SummaryCard label="Total Players" value={totalPlayers.toString()}/>
+                    <SummaryCard label="Pitchers" value={totalPitchers.toString()}/>
+                    <SummaryCard label="Position Players" value={totalPositionPlayers.toString()}/>
+                </div>
+            </div>
+
+            <div className="analytics-summary-group">
+                <h3>Offensive Statistic Averages</h3>
+
+                <div className="analytics-summary-grid four-columns">
                     <SummaryCard 
                         label="Average Batting Average"
                         value={formatBattingStat(averageAVG)}
@@ -95,12 +87,10 @@ export default function AnalyticsSummary({
                 </div>
             </div>
 
-            <div>
-                <h3 className="mb-3 text-xl font-semibold">
-                    Pitching Statistics
-                </h3>
+            <div className="analytics-summary-group">
+                <h3>Pitching Statistics</h3>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="analytics-summary-grid">
                     <SummaryCard 
                         label="Average ERA"
                         value={formatEra(averageERA)}
@@ -108,13 +98,10 @@ export default function AnalyticsSummary({
                 </div>
             </div>
 
+            <div className="analytics-summary-group">
+                <h3>Statistical Leaders</h3>
 
-            <div>
-                <h3 className="mb-3 text-xl font-semibold">
-                    Statistical Leaders
-                </h3>
-
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div className="analytics-summary-grid">
                     <LeaderCard 
                         title="Highest AVG"
                         players={avgLeaders}
@@ -167,9 +154,9 @@ interface SummaryCardProps {
 
 function SummaryCard({ label, value }: SummaryCardProps) {
     return (
-        <div className="rounded-xl bg-white p-5 shadow-sm">
-            <p className="text-sm text-gray-500">{label}</p>
-            <p className="mt-2 text-3xl font-bold">{value}</p>
+        <div className="analytics-summary-card">
+            <p>{label}</p>
+            <strong>{value}</strong>
         </div>
     );
 }
@@ -184,19 +171,28 @@ interface LeaderCardProps {
 
 function LeaderCard({ title, players, getValue, formatValue, emptyMessage }: LeaderCardProps) {
     return (
-        <div className="rounded-xl bg-white p-5 shadow-sm">
-            <h4 className="mb-3 text-lg font-semibold">
-                {title}
-            </h4>
+        <div className="analytics-leader-card">
+            <h4>{title}</h4>
 
             {players.length === 0 ? (
-                <p className="text-gray-500">{emptyMessage}</p>
+                <p className="analytics-empty">{emptyMessage}</p>
             ) : (
-                players.map((player) => (
-                    <p key={player.id}>
-                        {player.name} - {formatValue(getValue(player))}
-                    </p>
-                ))
+                <div className="analytics-leader-list">
+                    {players.map((player, index) => (
+                        <div className="analytics-leader-row" key={player.id}>
+                            <span className="analytics-leader-rank">
+                                {index + 1}
+                            </span>
+                            <span className="analytics-leader-name">
+                                {player.name}
+                            </span>
+
+                            <strong className="text-xl">
+                                {formatValue(getValue(player))}
+                            </strong>
+                        </div>
+                    ))}
+                </div>
             )}
         </div>
     );

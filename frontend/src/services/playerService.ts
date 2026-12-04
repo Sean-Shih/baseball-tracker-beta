@@ -1,6 +1,8 @@
 import type { Player } from "../types/player";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL.replace(/\/+$/, "").replace(/\/api\/players$/, "");;
+// const API_BASE_URL = import.meta.env.VITE_API_BASE_URL.replace(/\/+$/, "").replace(/\/api\/players$/, "");;
+
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8080").replace(/\/api\/players$/, "");
 
 interface ApiErrorResponse {
     message?: string;
