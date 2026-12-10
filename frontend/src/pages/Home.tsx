@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import SearchBar from "../components/SearchBar";
 import PlayerGrid from "../components/PlayerGrid";
 import type { Player } from "../types/player";
@@ -115,8 +116,13 @@ function Home() {
     <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8"> 
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <DashboardOverview players={players} />
-        <SearchBar searchTerm={searchTerm} onSearch={setSearchTerm} />
+        {!isLoading && !fetchError && (
+          <>
+            <DashboardOverview players={players} />
+            <SearchBar searchTerm={searchTerm} onSearch={setSearchTerm} />
+          </>
+        )}
+        
         
         {editingPlayer && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-blend-darken backdrop-contrast-50">
@@ -186,60 +192,89 @@ function Home() {
       </div>
 
       {isLoading ? (
-        <p className="text-center py-8" role="status">
-          Loading players...
-        </p>
+        <div className="dashboard-state" role="status">
+          <div className="dashboard-loading-spinner" aria-hidden="true" />
+          <h2>Loading players...</h2>
+          <p>Fetching your player data</p>
+        </div>
       ): fetchError ? (
-        <div className="text-center py-8">
-          <p className="text-red-600 mb-3" role="alert">
-            {fetchError}
-          </p>
+        <div className="dashboard-state" role="status">
+          <div className="dashboard-state-icon" aria-hidden="true">
+            !
+          </div>
+          <h2>Unable to load players</h2>
+          <p>{fetchError}</p>
 
           <button
             type="button"
             onClick={fetchPlayers}
-            className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+            className="dashboard-retry-button"
           >
             Try again
           </button>
         </div>
-        ) : filteredPlayers.length === 0  ? (
-          <div className="py-12 text-center">
-            <h2 className="text-xl font-semibold text-gray-800">
-              No players found
-            </h2>
-            <p className="mt-2 text-gray-500">
-              Try a different player or team
-            </p>
-          </div>
-          
-        ) : (
-          <div>
-
-            {viewMode === "cards" ? (
+      ) : (
+        <>
+          {filteredPlayers.length === 0 ? (
+            players.length === 0 ? (
+              <div className="dashboard-state" role="status">
+                <div className="dashboard-state-icon" aria-hidden="true">
+                  ⚾
+                </div>
+                <h2>No players tracked yet</h2>
+                <p>
+                  Add your first player to start building your baseball analytics dashboard.
+                </p>
+                <Link
+                  to="/players/new"
+                  className="dashboard-primary-link"
+                > 
+                  Add Player
+                </Link>
+              </div>
+            ) : (
+              <div className="dashboard-state" role="status">
+                <div className="dashboard-state-icon" aria-hidden="true">
+                  <span>⌕</span>
+                </div>
+                <h2>No players found</h2>
+                <p>Try a different player name or adjust your team and position filters</p>
+                <button
+                  type="button"
+                  className="dashboard-retry-button"
+                  onClick={() => { setSearchTerm(""); setSelectedTeam("All"); setSelectedPosition("All");}}
+                >
+                  Clear filters
+                </button>
+              </div>  
+            )
+          ) : (
+            viewMode === "cards" ? (
               <PlayerGrid 
                 players={filteredPlayers}
                 onEdit={handleEditPlayer}
                 onDelete={handleDeletePlayer}
                 isDeleting={isDeleting}
               />
-            ) : (
-              <PlayerTable 
-                players={filteredPlayers}
-                onEdit={handleEditPlayer}
-                onDelete={handleDeletePlayer}
-                isDeleting={isDeleting}
-              />
-            )}
-
-            <div className="dashboard-analytics-grid">
-              <OffensiveStatsChart players={players} />
-              <EraChart players={players} />
-            </div>
-
-            <AnalyticsSummary players={players} />
-          </div>
+          ) : (
+            <PlayerTable 
+              players={filteredPlayers}
+              onEdit={handleEditPlayer}
+              onDelete={handleDeletePlayer}
+              isDeleting={isDeleting}
+            />
+          )
         )}
+
+        <div className="dashboard-analytics-grid">
+          <OffensiveStatsChart players={players} />
+          <EraChart players={players} />
+        </div>
+
+        <AnalyticsSummary players={players} />
+      </>
+          
+      )}
     </div>
   );
 }

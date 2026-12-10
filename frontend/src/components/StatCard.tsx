@@ -5,12 +5,12 @@ interface StatCardProps {
 
 export default function StatCard({ label, value }: StatCardProps) {
   return (
-    <div className="bg-white rounded-xl shadow-sm p-6 transition duration-200 hover:shadow-md">
-      <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">
+    <div className="stat-card">
+      <p className="stat-card-label">
         {label}
       </p>
 
-      <p className="text-2xl font-bold text-gray-900 mt-2">
+      <p className="stat-card-value">
         {value}
       </p>
     </div>

@@ -46,7 +46,7 @@ export default function EditPlayerForm({
         };
 
         updatePlayer(player.id, playerData)
-            .then((editedPlayer) => {
+            .then(() => {
                 
                 setSuccessMessage("Player updated successfully!");
                 setErrorMessage("");

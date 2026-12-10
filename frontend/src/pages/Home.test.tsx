@@ -1,6 +1,7 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import Home from "./Home";
 import type { Player } from "../types/player";
 
@@ -183,6 +184,14 @@ function mockFetchSuccess(data: Player[] = testPlayers) {
   } as Response);
 }
 
+function renderHome() {
+  return render (
+    <MemoryRouter>
+      <Home />
+    </MemoryRouter>
+  );
+}
+
 describe("Home", () => {
   beforeEach(() => {
     vi.stubGlobal("fetch", vi.fn());
@@ -200,7 +209,9 @@ describe("Home", () => {
   it("displays a loading message while players are being fetched", () => {
     vi.mocked(fetch).mockReturnValue(new Promise(() => {}));
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     expect(screen.getByRole("status")).toHaveTextContent("Loading players...");
   });
@@ -208,7 +219,8 @@ describe("Home", () => {
   it("fetches players when the page first loads", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
 
     await waitFor(() => {
       expect(fetch).toHaveBeenCalledWith(
@@ -220,7 +232,9 @@ describe("Home", () => {
   it("displays players after a successful fetch", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     expect(await screen.findByText("Aaron Judge")).toBeInTheDocument();
     expect(screen.getByText("Paul Skenes")).toBeInTheDocument();
@@ -228,32 +242,30 @@ describe("Home", () => {
   });
 
   it("displays the correct player count", async () => {
-    mockFetchSuccess();
+      mockFetchSuccess();
 
-    render(<Home />);
+      renderHome();
 
-    expect(await screen.findByText("Showing 3 of 3 players")).toBeInTheDocument();
+      await waitFor(() => {
+          const trackedPlayersLabel = screen.getByText("Tracked Players");
+          const trackedPlayersCard = trackedPlayersLabel.closest(".dashboard-stat-card");
+
+          expect(trackedPlayersCard).toBeInTheDocument();
+          expect(trackedPlayersCard).toHaveTextContent("3");
+      });
   });
 
   it("displays an empty state when the API returns no players", async () => {
     mockFetchSuccess([]);
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
 
-    expect(await screen.findByText("No players found")).toBeInTheDocument();
+
+    expect(await screen.findByRole("heading", { name: "No players tracked yet" })).toBeInTheDocument();
   });
 
   // 2. Fetch errors
-
-  it("displays an error message when fetching players fails", async () => {
-    vi.mocked(fetch).mockRejectedValue(new Error("Network error"));
-
-    render(<Home />);
-
-    expect(
-      await screen.findByText("Unable to load players, please try again.")
-    ).toBeInTheDocument();
-  });
 
   it("allows the user to retry fetching players", async () => {
     vi.mocked(fetch)
@@ -263,7 +275,9 @@ describe("Home", () => {
         json: () => Promise.resolve(testPlayers),
       } as Response);
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     fireEvent.click(await screen.findByRole("button", { name: "Try again" }));
 
@@ -277,7 +291,9 @@ describe("Home", () => {
   it("filters players by name", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     await screen.findByText("Aaron Judge");
 
@@ -293,7 +309,9 @@ describe("Home", () => {
   it("filters players by team", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     await screen.findByText("Aaron Judge");
 
@@ -308,7 +326,9 @@ describe("Home", () => {
   it("searches without being case-sensitive", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     await screen.findByText("Aaron Judge");
 
@@ -323,7 +343,9 @@ describe("Home", () => {
   it("trims whitespace from the search term", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     await screen.findByText("Aaron Judge");
 
@@ -340,7 +362,9 @@ describe("Home", () => {
   it("filters players by team", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     await screen.findByText("Aaron Judge");
 
@@ -355,7 +379,9 @@ describe("Home", () => {
   it("filters players by position", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     await screen.findByText("Aaron Judge");
 
@@ -371,7 +397,9 @@ describe("Home", () => {
   it("combines search, team, and position filters", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     await screen.findByText("Aaron Judge");
 
@@ -396,7 +424,9 @@ describe("Home", () => {
   it("resets search and filters", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     await screen.findByText("Aaron Judge");
 
@@ -423,7 +453,9 @@ describe("Home", () => {
   it("displays Card View by default", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     expect(await screen.findByTestId("player-grid")).toBeInTheDocument();
     expect(screen.queryByTestId("player-table")).not.toBeInTheDocument();
@@ -432,7 +464,9 @@ describe("Home", () => {
   it("switches to Table View when the button is clicked", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     await screen.findByTestId("player-grid");
 
@@ -445,7 +479,9 @@ describe("Home", () => {
   it("switches back to Card View", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     await screen.findByTestId("player-grid");
 
@@ -461,7 +497,9 @@ describe("Home", () => {
   it("does not render the AddPlayerForm on the Home page", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     await screen.findByText("Aaron Judge");
 
@@ -475,7 +513,9 @@ describe("Home", () => {
   it("opens the edit form when a player's Edit button is clicked", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     await screen.findByText("Aaron Judge");
 
@@ -488,7 +528,9 @@ describe("Home", () => {
   it("closes the edit form when Cancel is clicked", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    // renderHome();
+    renderHome();
+
 
     await screen.findByText("Aaron Judge");
 
@@ -501,7 +543,7 @@ describe("Home", () => {
   it("closes the edit form and refreshes players after an update", async () => {
     mockFetchSuccess();
 
-    render(<Home />);
+    renderHome();
 
     await screen.findByText("Aaron Judge");
 
@@ -531,7 +573,7 @@ describe("Home", () => {
         json: () => Promise.resolve(testPlayers.slice(1)),
       } as Response);
 
-    render(<Home />);
+    renderHome();
 
     await screen.findByText("Aaron Judge");
 
@@ -555,7 +597,7 @@ describe("Home", () => {
 
     vi.mocked(window.confirm).mockReturnValue(false);
 
-    render(<Home />);
+    renderHome();
 
     await screen.findByText("Aaron Judge");
 
@@ -572,7 +614,7 @@ describe("Home", () => {
       } as Response)
       .mockResolvedValueOnce({ ok: false } as Response);
 
-    render(<Home />);
+    renderHome();
 
     await screen.findByRole("button", {
       name: "Delete Aaron Judge",

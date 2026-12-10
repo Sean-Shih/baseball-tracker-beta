@@ -72,7 +72,7 @@ describe("PlayerDetails", () => {
 
         renderPlayerDetails();
 
-        expect(screen.getByText("Loading Player...")).toBeInTheDocument();
+        expect(screen.getByText("Loading player...")).toBeInTheDocument();
     });
 
     it("fetches and displays a player's details successfully", async () => {
@@ -92,13 +92,13 @@ describe("PlayerDetails", () => {
         );
     });
 
-    it("displays the batting line for a non-pitcher", async () => {
+    it("displays the batting average for a non-pitcher", async () => {
         vi.mocked(fetch).mockResolvedValue(createResponse(mockPlayer));
 
         renderPlayerDetails();
 
-        expect(await screen.findByText("Batting Line")).toBeInTheDocument();
-        expect(screen.getByText(String(mockPlayer.battingAvg))).toBeInTheDocument();
+        expect(await screen.findAllByText("Batting Average")).toHaveLength(2);
+        expect(screen.getAllByText(formatBattingStat(mockPlayer.battingAvg))).toHaveLength(2);
     });
 
     it("displays ERA as the main statistic for a pitcher", async () => {
@@ -110,7 +110,9 @@ describe("PlayerDetails", () => {
             name: "Paul Skenes",
         })).toBeInTheDocument();
 
-        expect(screen.getAllByText("ERA")).toHaveLength(2);
+        expect(screen.getByText("Earned Run Average")).toBeInTheDocument();
+        expect(screen.getByText("ERA")).toBeInTheDocument();
+
         expect(screen.getAllByText("2.05")).toHaveLength(2);
     });
 
@@ -125,14 +127,14 @@ describe("PlayerDetails", () => {
 
         expect(screen.getByText("Team")).toBeInTheDocument();
         expect(screen.getByText("Position")).toBeInTheDocument();
-        expect(screen.getByText("Batting Average")).toBeInTheDocument();
+        expect(screen.getAllByText("Batting Average")).toHaveLength(2);
         expect(screen.getByText("On-Base Percentage")).toBeInTheDocument();
         expect(screen.getByText("Slugging Percentage")).toBeInTheDocument();
         expect(screen.getByText("OPS")).toBeInTheDocument();
         expect(screen.getByText("ERA")).toBeInTheDocument();
 
-        expect(screen.getByText(formatBattingStat(mockPlayer.battingAvg)))
-            .toBeInTheDocument();
+        expect(screen.getAllByText(formatBattingStat(mockPlayer.battingAvg)))
+            .toHaveLength(2);
         expect(screen.getByText(formatBattingStat(mockPlayer.obp)))
             .toBeInTheDocument();
         expect(screen.getByText(formatBattingStat(mockPlayer.slugging)))
@@ -148,7 +150,7 @@ describe("PlayerDetails", () => {
 
         renderPlayerDetails("999");
 
-        expect(await screen.findByText("Player not Found"))
+        expect(await screen.findByRole("heading", { name: "Player Not Found" }))
             .toBeInTheDocument();
     });
 
@@ -191,7 +193,7 @@ describe("PlayerDetails", () => {
         })).toBeInTheDocument();
 
         expect(screen.getByRole("link", {
-            name: "Back to Players",
+            name: /Back to Dashboard/,
         })).toHaveAttribute("href", "/");
     });
 

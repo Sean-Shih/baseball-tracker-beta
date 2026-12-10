@@ -1,12 +1,16 @@
-import { Link, useParams } from "react-router-dom"
-import StatCard from "../components/StatCard";
+import { Link, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import type { Player } from "../types/player";
-import { formatBattingStat, formatEra, formatOps } from "../utils/formatStats";
+import StatCard from "../components/StatCard";
+import {
+    formatBattingStat,
+    formatEra,
+    formatOps
+} from "../utils/formatStats";
 import { getPlayerById } from "../services/playerService";
+import playerPlaceholder from "../assets/player_placeholder.jpg";
 
-export default function PlayerDetails() { // { player }: PlayerDetailsProps
-
+export default function PlayerDetails() {
     const { id } = useParams();
 
     const [player, setPlayer] = useState<Player | null>(null);
@@ -14,6 +18,9 @@ export default function PlayerDetails() { // { player }: PlayerDetailsProps
     const [error, setError] = useState("");
 
     useEffect(() => {
+        setLoading(true);
+        setError("");
+
         getPlayerById(Number(id))
             .then((data) => setPlayer(data))
             .catch((error) => {
@@ -23,105 +30,118 @@ export default function PlayerDetails() { // { player }: PlayerDetailsProps
             .finally(() => setLoading(false));
     }, [id]);
 
-    if (loading) return <p>Loading Player...</p>
-
-    if (error) return <p>Error: {error}</p>
-
-    // if (!player) return <p>Player not found</p>
-
-    // const player = players.find((player) => player.id === Number(id))
-
-    if (!player) {
+    if (loading) {
         return (
-            <div className="min-h-screen flex items-center justify-items-center">
-                <h1>Player not Found</h1>
+            <div className="player-details-state">
+                <p>Loading player...</p>
             </div>
         );
     }
 
+    if (error) {
+        return (
+            <div className="player-details-state">
+                <p className="player-details-error">Error: {error}</p>
+                <Link to="/" className="player-details-back">
+                    Back to Dashboard
+                </Link>
+            </div>
+        );
+    }
+
+    if (!player) {
+        return (
+            <div className="player-details-state">
+                <h1>Player Not Found</h1>
+                <Link to="/" className="player-details-back">
+                    Back to Dashboard
+                </Link>
+            </div>
+        );
+    }
+
+    const isPitcher = player.position === "P";
+
     return (
-        <div className="min-h-full px-6 py-4">
-            <Link
-                to={"/"}
-                className="inline-block mb-6 text-blue-600 hover:text-blue-800 font-medium"
-            >
-                Back to Players
+        <div className="player-details-page">
+            <Link to="/" className="player-details-back">
+                <span aria-hidden="true">←</span>
+                Back to Dashboard
             </Link>
-            <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-md overflow-hidden">
-                <div className="md:flex">
-                    <div className="md:w-1/3">
-                        <img 
-                            src='/src/assets/player_placeholder.jpg' 
-                            alt='Player Name (placeholder)' 
-                            className='w-full h-80 md:h-full object-cover'
-                        />
+
+            <section className="player-details-profile">
+                <div className="player-details-image-wrapper">
+                    <img
+                        src={playerPlaceholder}
+                        alt={`${player.name} placeholder`}
+                        className="player-details-image"
+                    />
+                </div>
+
+                <div className="player-details-info">
+                    <div className="player-details-label">
+                        {player.position}
                     </div>
-                    <div className="p-8 md:w-2/3">
-                        <span className="text-sm uppercase tracking-wide text-gray-500">
-                            {player.position}
-                        </span>
-                        <h1 className="text-4xl font-bold text-gray-900 mt-2">
-                            {player.name}
-                        </h1>
-                        <p className="text-lg text-gray-600 mt-2">
-                            {player.team}
+
+                    <h1 className="player-details-name">
+                        {player.name}
+                    </h1>
+
+                    <p className="player-details-team">
+                        {player.team}
+                    </p>
+
+                    <div className="player-details-highlight">
+                        <p className="player-details-highlight-label">
+                            {isPitcher ? "Earned Run Average" : "Batting Average"}
                         </p>
-                        <div className="mt-8">
-                            <p className="text-sm text-gray-500 uppercase tracking-wide">
-                                {player.position === "P" ? "ERA" : "Batting Line"}
-                            </p>
-                            <p className="text-4xl font-bold text-gray-900 mt-1">
-                                {player.position === "P" ? player.era : player.battingAvg}
-                            </p>
-                        </div>
+
+                        <p className="player-details-highlight-value">
+                            {isPitcher
+                                ? formatEra(player.era)
+                                : formatBattingStat(player.battingAvg)}
+                        </p>
                     </div>
                 </div>
-            </div>
-            <div className="max-w-5xl mx-auto mt-8">
-                <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                    Statistics
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                    <StatCard 
+            </section>
+
+            <section className="player-details-statistics">
+                <div className="player-details-section-header">
+                    <h2>Player Statistics</h2>
+                    <p>Performance overview</p>
+                </div>
+
+                <div className="player-details-stat-grid">
+                    <StatCard
                         label="Team"
                         value={player.team}
                     />
-                    <StatCard 
+                    <StatCard
                         label="Position"
                         value={player.position}
                     />
-                    <StatCard 
+                    <StatCard
                         label="Batting Average"
-                        value={
-                            formatBattingStat(player.battingAvg)
-                        }
+                        value={formatBattingStat(player.battingAvg)}
                     />
-                    <StatCard 
+                    <StatCard
                         label="On-Base Percentage"
-                        value={
-                            formatBattingStat(player.obp)
-                        }
+                        value={formatBattingStat(player.obp)}
                     />
-                    <StatCard 
+                    <StatCard
                         label="Slugging Percentage"
-                        value={
-                            formatBattingStat(player.slugging)
-                        }
+                        value={formatBattingStat(player.slugging)}
                     />
-                    <StatCard 
+                    <StatCard
                         label="OPS"
-                        value={
-                            formatOps(player.ops)
-                        }
+                        value={formatOps(player.ops)}
                     />
-                    <StatCard 
+                    <StatCard
                         label="ERA"
-                        value={
-                            formatEra(player.era)
-                        }
+                        value={formatEra(player.era)}
                     />
                 </div>
-            </div>
+            </section>
         </div>
     );
 }
