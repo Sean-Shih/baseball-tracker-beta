@@ -64,7 +64,14 @@
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+			<!-- Omit version if using Spring Boot's dependency management -->
+			<version>2.18.2</version>
+		</dependency>
 	</dependencies>
+	
 
 	<build>
 		<plugins>
