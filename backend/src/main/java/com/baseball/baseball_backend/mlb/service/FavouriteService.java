@@ -1,5 +1,6 @@
 package com.baseball.baseball_backend.mlb.service;
 
+import com.baseball.baseball_backend.exception.ResourceNotFoundException;
 import com.baseball.baseball_backend.mlb.entity.Favourite;
 import com.baseball.baseball_backend.mlb.repository.FavouriteRepository;
 import org.springframework.stereotype.Service;
@@ -32,7 +33,10 @@ public class FavouriteService {
     }
 
     public void removeFavourite(Integer mlbPlayerId) {
-        Favourite favourite = favouriteRepository.findByMlbPlayerId(mlbPlayerId).orElseThrow(() -> new IllegalArgumentException("Favourite not found for MLB player ID: " + mlbPlayerId));
+
+        if (mlbPlayerId == null || mlbPlayerId <= 0) throw new IllegalArgumentException("MLB player ID must be positive");
+
+        Favourite favourite = favouriteRepository.findByMlbPlayerId(mlbPlayerId).orElseThrow(() -> new ResourceNotFoundException("Favourite not found for MLB player ID: " + mlbPlayerId));
 
         favouriteRepository.delete(favourite);
     }
