@@ -17,8 +17,8 @@ const navigationItems =[
         icon: "+"
     },
     {
-        label: "Favourites",
-        path: "/favourites",
+        label: "Favorites",
+        path: "/favorites",
         icon: "★"
     },
 

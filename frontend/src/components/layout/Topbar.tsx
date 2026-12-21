@@ -10,8 +10,8 @@ const pageInformation: Record<string, { title: string; description: string }> = 
         title: "Players",
         description: "Explore player statistics and information.",
     },
-    "/favourites": {
-        title: "Favourites",
+    "/favorites": {
+        title: "Favorites",
         description: "View your saved players.",
     },
 };

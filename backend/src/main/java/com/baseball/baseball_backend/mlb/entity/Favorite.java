@@ -3,8 +3,8 @@ package com.baseball.baseball_backend.mlb.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "favourites", uniqueConstraints = { @UniqueConstraint(columnNames = "mlb_player_id") })
-public class Favourite {
+@Table(name = "favorites", uniqueConstraints = { @UniqueConstraint(columnNames = "mlb_player_id") })
+public class Favorite {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -13,9 +13,9 @@ public class Favourite {
     @Column(name = "mlb_player_id", nullable = false)
     private Integer mlbPlayerId;
 
-    protected Favourite() {}
+    protected Favorite() {}
 
-    public Favourite(Integer mlbPlayerId) {
+    public Favorite(Integer mlbPlayerId) {
         this.mlbPlayerId = mlbPlayerId;
     }
 
